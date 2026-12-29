@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Offhour | Walk-in clothing store</title>
+    <meta
+      name="description"
+      content="Walk through four rooms of coats, knitwear, outerwear and tailoring. Look at every piece up close and add it to your bag."
+    />
+    <link rel="canonical" href="https://sandyhedrick.github.io/offhour/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sandyhedrick.github.io/offhour/" />
+    <meta property="og:title" content="Offhour | Walk-in clothing store" />
+    <meta property="og:description" content="Four rooms, seventeen pieces. Walk in and look around." />
+    <meta property="og:image" content="https://sandyhedrick.github.io/offhour/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f5f4f1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111110'/><path d='M10 27V6h12v21' fill='none' stroke='%23f5f4f1' stroke-width='2'/><circle cx='18.4' cy='17' r='1.4' fill='%23f5f4f1'/></svg>"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-hidden="true"></canvas>
+    <header id="top">
+      <nav id="rooms" aria-label="Rooms"></nav>
+      <button class="mark" id="home"></button>
+      <div class="tools">
+        <button id="list-btn">All pieces</button><button id="bag-btn">Bag<span id="bag-n">0</span></button>
+      </div>
+    </header>
+    <main id="hud">
+      <div id="caption" aria-live="polite"></div>
+      <div id="where">
+        <span id="room-name"></span>
+        <div id="ticks" role="group" aria-label="Stops in this room"></div>
+        <div id="steps">
+          <button id="prev" aria-label="Step back">
+            <svg viewBox="0 0 32 16"><path d="M31 8H1M8 1L1 8l7 7" /></svg></button
+          ><button id="next" aria-label="Step forward">
+            <svg viewBox="0 0 32 16"><path d="M1 8h30M24 1l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+    <div id="tag" aria-hidden="true"></div>
+    <div id="passage" aria-hidden="true"><span></span></div>
+    <div id="viewer" role="group" aria-label="Turn and zoom" inert>
+      <button id="turn-l" aria-label="Turn left">
+        <svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h9a7 7 0 0 1 0 9" /></svg></button
+      ><span id="facing" role="status">Front</span
+      ><button id="turn-r" aria-label="Turn right">
+        <svg viewBox="0 0 24 24"><path d="M15 5l5 5-5 5M20 10h-9a7 7 0 0 0 0 9" /></svg>
+      </button>
+      <i></i
+      ><button id="zoom-o" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg></button
+      ><span id="zoom-n">1×</span
+      ><button id="zoom-i" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+      </button>
+    </div>
+    <aside id="panel" class="scrolls sheet" aria-label="Product" inert></aside>
+    <section id="list" class="scrolls" aria-label="All pieces" inert></section>
+    <div id="shade"></div>
+    <aside id="bag" class="scrolls sheet" aria-label="Bag" inert></aside>
+    <div id="toast" role="status"></div>
+    <div id="load" role="status">
+      <strong id="load-name"></strong><span id="load-text">Opening the store</span><i><b id="load-bar"></b></i>
+    </div>
+    <noscript>This store needs JavaScript and WebGL.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

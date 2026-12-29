@@ -1,0 +1,12 @@
+node_modules
+dist
+*.log
+
+# Working files of the 3D tools
+__pycache__
+blender/assets
+blender/out
+
+# Local only
+.claude
+linkedin
